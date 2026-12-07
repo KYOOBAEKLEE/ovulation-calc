@@ -49,7 +49,7 @@
   <h3>배란일·가임기 (앞으로 3주기)</h3>
   <table id="cyc"><thead><tr><th>주기</th><th>가임기 / 배란일</th></tr></thead><tbody><tr><td>1주기 (11월 20일 시작)</td><td>11월 29일 ~ 12월 7일<br>배란 12월 4일</td></tr><tr><td>2주기 (12월 18일 시작)</td><td>12월 27일 ~ 1월 4일<br>배란 1월 1일</td></tr><tr><td>3주기 (1월 15일 시작)</td><td>1월 24일 ~ 2월 1일<br>배란 1월 29일</td></tr></tbody></table>
   <h3>임신했다면</h3>
-  <table id="out"><tbody><tr class="big"><td>임신 주수</td><td>2주 3일 (초기(1분기))</td></tr><tr><td>출산예정일</td><td>2027년 8월 27일 (D-263)</td></tr><tr><td>추정 수정(배란)일</td><td>2026년 12월 4일</td></tr><tr><td>만삭 시작(37주)</td><td>2027년 8월 6일</td></tr><tr><td>42주(과숙 기준)</td><td>2027년 9월 10일</td></tr></tbody></table>
+  <table id="out"><tbody><tr class="big"><td>임신 주수</td><td>2주 3일 · 초기(1분기)</td></tr><tr><td>출산예정일</td><td>2027년 8월 27일 (D-263)</td></tr><tr><td>추정 수정(배란)일</td><td>2026년 12월 4일</td></tr><tr><td>만삭 시작(37주)</td><td>2027년 8월 6일</td></tr><tr><td>42주(과숙 기준)</td><td>2027년 9월 10일</td></tr></tbody></table>
 </section>
 
 <article>
@@ -132,7 +132,7 @@ function render() {
   var p = r ? pregnancy(l, r, n) : null;
   if (!p) { $('out').innerHTML = '<tr><td>기준일이 마지막 생리 시작일보다 빠릅니다</td><td></td></tr>'; return; }
   var rows = [
-    ['임신 주수', p.week + '주 ' + p.day + '일 (' + p.trimester + ')', 1],
+    ['임신 주수', p.week + '주 ' + p.day + '일 · ' + p.trimester, 1],
     ['출산예정일', kd(p.edd) + (p.dday > 0 ? ' (D-' + p.dday + ')' : p.dday === 0 ? ' (오늘)' : ' (' + (-p.dday) + '일 지남)')],
     ['추정 수정(배란)일', kd(p.conception)], ['만삭 시작(37주)', kd(p.term)], ['42주(과숙 기준)', kd(p.post)]
   ];
