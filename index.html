@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배란일 계산기 · 가임기·임신 주수·출산예정일 한 번에</title>
+<meta name="description" content="마지막 생리 시작일과 주기만 넣으면 배란일, 가임기, 다음 생리 예정일 3달 치와 임신 주수, 출산예정일을 함께 계산합니다. 건보공단·MSD 매뉴얼 기준, 주기 보정 포함.">
+<link rel="canonical" href="https://kyoobaeklee.github.io/ovulation-calc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="배란일 계산기 — 가임기·임신 주수·출산예정일">
+<meta property="og:description" content="마지막 생리 시작일만 넣으면 배란일·가임기 3달 치와 임신 주수·출산예정일을 바로 계산합니다.">
+<meta property="og:url" content="https://kyoobaeklee.github.io/ovulation-calc/">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root { --c:#1f6feb; --bg:#f6f8fa; --warn:#cf222e; --ok:#1a7f37; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:#1f2328; line-height:1.6; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.4rem; margin:8px 0 4px; }
+  h2 { font-size:1.15rem; margin-top:32px; }
+  h3 { font-size:1rem; margin:16px 0 4px; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:12px; padding:16px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input, select { width:100%;min-width:0; font-size:1.1rem; padding:9px; border:1px solid #d0d7de; border-radius:8px; background:#fff; }
+  .row { display:flex; gap:8px; } .row > div { flex:1; min-width:0; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; }
+  td, th { padding:8px 4px; border-bottom:1px solid #eaeef2; text-align:left; }
+  td:last-child, th:last-child { text-align:right; font-weight:600; }
+  tr.big td { font-size:1.2rem; color:var(--c); }
+  .sub { color:#59636e; font-size:.9rem; }
+  a.next { display:block; background:#fff; border:1px solid var(--c); border-radius:12px; padding:12px 16px; margin:8px 0; color:var(--c); font-weight:600; text-decoration:none; }
+  .src { background:#fff8e1; border:1px solid #f0d58c; border-radius:12px; padding:12px 16px; font-size:.9rem; }
+  footer { color:#59636e; font-size:.85rem; margin:32px 0; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9707890119479925" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<h1>배란일 계산기 (가임기·임신 주수·출산예정일)</h1>
+<p class="sub">마지막 생리 시작일과 평균 생리 주기를 넣으면 앞으로 3번의 배란일·가임기·생리 예정일과, 임신했다면 오늘 기준 임신 주수와 출산예정일을 한 화면에 보여줍니다. 계산은 국민건강보험공단과 MSD 매뉴얼의 공식을 따릅니다.</p>
+
+<section class="card" aria-label="배란일 계산">
+  <div class="row">
+    <div><label for="lmp">마지막 생리 시작일</label><input id="lmp" type="date" value="2026-11-20" min="2000-01-01"></div>
+    <div><label for="len">평균 주기(일)</label><input id="len" type="number" inputmode="numeric" value="28" min="21" max="45" step="1"></div>
+  </div>
+  <label for="ref">기준일(오늘)</label><input id="ref" type="date" value="2026-12-07">
+  <p class="sub">주기는 생리 시작일부터 다음 생리 시작 전날까지의 일수입니다. 21~45일만 계산하며, 들쭉날쭉하면 최근 몇 달의 평균을 넣으세요.</p>
+  <h3>배란일·가임기 (앞으로 3주기)</h3>
+  <table id="cyc"><thead><tr><th>주기</th><th>가임기 / 배란일</th></tr></thead><tbody><tr><td>1주기 (11월 20일 시작)</td><td>11월 29일 ~ 12월 7일<br>배란 12월 4일</td></tr><tr><td>2주기 (12월 18일 시작)</td><td>12월 27일 ~ 1월 4일<br>배란 1월 1일</td></tr><tr><td>3주기 (1월 15일 시작)</td><td>1월 24일 ~ 2월 1일<br>배란 1월 29일</td></tr></tbody></table>
+  <h3>임신했다면</h3>
+  <table id="out"><tbody><tr class="big"><td>임신 주수</td><td>2주 3일 (초기(1분기))</td></tr><tr><td>출산예정일</td><td>2027년 8월 27일 (D-263)</td></tr><tr><td>추정 수정(배란)일</td><td>2026년 12월 4일</td></tr><tr><td>만삭 시작(37주)</td><td>2027년 8월 6일</td></tr><tr><td>42주(과숙 기준)</td><td>2027년 9월 10일</td></tr></tbody></table>
+</section>
+
+<article>
+<p class="sub">이 계산기는 달력 계산으로 얻은 <b>추정치</b>입니다. 피임 수단으로 쓰면 안 되고, 임신 주수와 예정일은 첫 초음파로 병원에서 확정합니다.</p>
+
+<h2>배란일과 가임기는 이렇게 계산합니다</h2>
+<p>생리가 시작되고 다음 생리가 오기까지 배란은 한 번 일어납니다. 배란 뒤 다음 생리까지의 기간(황체기)은 사람마다 크게 다르지 않아 평균 14일로 봅니다. 그래서 국민건강보험공단은 "배란일은 대체로 다음 생리예정일로부터 14일 전"이라고 안내합니다. 주기가 길거나 짧으면 배란 전 기간이 달라질 뿐이라, 같은 공식이 28일이 아닌 주기에도 그대로 쓰입니다.</p>
+<p>가임기는 정자와 난자가 만날 수 있는 기간입니다. 정자는 몸 안에서 최대 5일, 난자는 배란 뒤 하루 안쪽으로 살기 때문에 배란일 5일 전부터 가능성이 생깁니다. 건보공단은 시작일을 "다음 생리예정일에서 14일을 뺀 후 다시 5일을 뺀다", 끝을 "14일을 뺀 후 다시 2~3일을 더한다"고 설명합니다. 이 계산기는 넓게 잡아 배란일 5일 전부터 3일 뒤까지를 가임기로 보여줍니다.</p>
+<table>
+<tr><th>항목</th><th>공식</th></tr>
+<tr><td>다음 생리 예정일</td><td>시작일 + 주기</td></tr>
+<tr><td>배란일</td><td>다음 생리 예정일 − 14일</td></tr>
+<tr><td>가임기</td><td>배란일 − 5일 ~ + 3일</td></tr>
+<tr><td>출산예정일</td><td>마지막 생리 시작일 + 280일 (+ 주기 − 28)</td></tr>
+<tr><td>임신 주수</td><td>(기준일 − 마지막 생리 시작일) ÷ 7</td></tr>
+</table>
+
+<h2>임신 주수와 출산예정일 계산법</h2>
+<p>임신 주수는 수정한 날이 아니라 <b>마지막 생리 시작일</b>부터 셉니다. 실제 수정은 배란 무렵이므로, 테스트기로 임신을 확인할 즈음이면 이미 "임신 4~5주"가 됩니다. MSD 매뉴얼은 예정일을 마지막 생리 첫날로부터 280일(40주), 수정일로부터는 평균 266일(38주)로 잡습니다. 흔히 알려진 "네겔레 법칙"은 같은 280일을 손으로 세는 방법(마지막 생리 시작 월에서 3을 빼고 날짜에 7을 더함)이라, 달마다 날수가 달라 이 계산기보다 0~3일 다르게 나올 수 있습니다.</p>
+<p>280일은 주기가 28일일 때의 값입니다. 주기가 35일이면 배란이 7일 늦으므로 이 계산기는 예정일도 7일 뒤로 옮깁니다. 이 보정은 널리 쓰이는 방식이지만 공식 기준은 아니며, 병원에서는 임신 초기 초음파의 아기 크기로 예정일을 다시 정합니다. 분기는 MSD 기준으로 13주 6일까지 초기, 14주~27주 6일 중기, 28주부터 후기입니다. 37주부터 출산하면 만삭, 42주가 넘으면 과숙 임신이라고 합니다.</p>
+
+<h2>계산 예시</h2>
+<h3>예시 1. 주기 28일, 11월 20일 생리 시작</h3>
+<p>다음 생리 예정일은 12월 18일, 그 14일 전인 12월 4일이 배란 예정일입니다. 가임기는 11월 29일부터 12월 7일까지이고, 다음 배란 예정일은 1월 1일입니다.</p>
+<h3>예시 2. 주기 35일, 같은 날 시작</h3>
+<p>다음 생리 예정일이 12월 25일로 늦어져 배란 예정일은 12월 11일, 가임기는 12월 6일~14일입니다. 28일 주기라고 가정한 앱의 날짜와 일주일이나 차이 납니다. 임신했다면 출산예정일도 8월 27일이 아니라 9월 3일로 계산됩니다.</p>
+<h3>예시 3. 9월 1일 마지막 생리, 12월 7일 기준</h3>
+<p>97일이 지나 임신 13주 6일, 초기의 마지막 날입니다. 출산예정일은 2027년 6월 8일, 만삭이 시작되는 37주는 5월 18일입니다. 추정 수정일(9월 15일)에 266일을 더해도 같은 6월 8일이 나옵니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>생리가 불규칙하면 계산이 맞나요?</h3>
+<p>주기가 달마다 7일 이상 차이 나면 달력 계산은 잘 맞지 않습니다. 배란 테스트기, 기초체온, 병원의 난포 초음파가 더 정확합니다. 규칙적인 주기에서도 배란이 없거나 늦어지는 달이 있다는 점도 기억하세요.</p>
+<h3>가임기를 피하면 피임이 되나요?</h3>
+<p>아닙니다. MSD 매뉴얼은 달력으로 위험한 날을 피하는 방법의 실제 실패율을 1년에 약 12%로 적고 있습니다. 피임이 목적이라면 콘돔이나 경구 피임약 같은 방법을 쓰세요.</p>
+<h3>임신 테스트기는 언제 하나요?</h3>
+<p>소변 속 임신 호르몬이 충분히 올라오는 생리 예정일 이후가 가장 정확합니다. 위 표의 다음 생리 예정일을 참고하세요.</p>
+<h3>시험관(체외수정)으로 임신했어요</h3>
+<p>미국산부인과학회(ACOG)는 보조생식술로 임신한 경우 이식일과 배아 일수로 예정일을 정하라고 권합니다. 이 계산기 대신 병원이 알려준 날짜를 쓰세요.</p>
+
+<div class="src">
+<b>기준과 출처</b> (확인일 2026-12-07)<br>
+· 배란일·가임기 공식: <a href="https://www.nhis.or.kr/magazin/145/html/sub6.html">국민건강보험공단 건강iN 2019년 5월호</a><br>
+· 280일·266일·분기·만삭: <a href="https://www.msdmanuals.com/ko/home/여성-건강-문제/정상-임신/임신-검사-및-분만-예정일">MSD 매뉴얼 「임신 검사 및 분만 예정일」</a> (2025-12 검토)<br>
+· 정자·난자 생존, 달력법 실패율: <a href="https://www.msdmanuals.com/ko/home/여성-건강-문제/가족-계획/생식능력-인지-기반-피임법">MSD 매뉴얼 「생식능력 인지 기반 피임법」</a><br>
+· 예정일 결정과 보조생식술: <a href="https://pubmed.ncbi.nlm.nih.gov/28426621/">ACOG Committee Opinion No. 700</a><br>
+· 주기 보정(주기 − 28일)은 널리 쓰이는 관행이며 공식 기준은 아닙니다(가정).
+</div>
+
+<h2>다른 계산기</h2>
+<a class="next" href="/date-calc/">날짜·D-day 계산기 (예정일까지 남은 날)</a>
+<a class="next" href="/bmi-calc/">BMI·비만도 계산기</a>
+<a class="next" href="/bmr-calc/">기초대사량 계산기</a>
+<a class="next" href="/">계산기 모음 전체 보기</a>
+</article>
+
+<!-- tool-nav -->
+<nav aria-label="무료 계산기 전체" style="margin:28px 0 0;padding:14px 16px;border-top:1px solid #d0d7de;font-size:.92rem;line-height:1.9"><b>무료 계산기 전체</b><br><a href="/alba-calc/">주휴수당·알바 월급 계산기</a> · <a href="/salary-calc/">연봉 실수령액 계산기</a> · <a href="/severance-calc/">퇴직금 계산기</a> · <a href="/leave-calc/">연차 계산기</a> · <a href="/savings-calc/">예금·적금 이자 계산기</a> · <a href="/pyeong-calc/">평수 계산기</a> · <a href="/percent-calc/">퍼센트 계산기</a> · <a href="/char-count/">글자수 세기</a> · <a href="/age-calc/">만 나이 계산기</a> · <a href="/brokerage-fee/">중개수수료(복비) 계산기</a> · <a href="/acquisition-tax/">취득세 계산기</a> · <a href="/date-calc/">날짜·D-day·영업일 계산기</a> · <a href="/loan-calc/">대출 이자 계산기</a> · <a href="/stock-avg/">물타기·평단가 계산기</a> · <a href="/vat-calc/">부가세 계산기</a> · <a href="/discharge-calc/">전역일 계산기</a> · <a href="/bmi-calc/">BMI·비만도 계산기</a> · <a href="/bmr-calc/">기초대사량 계산기</a> · <a href="/car-tax/">자동차세 계산기</a> · <a href="/yearend-calc/">연말정산 계산기</a> · <a href="/insurance-calc/">4대보험 계산기</a> · <a href="/gpa-calc/">학점 계산기</a> · <a href="/">계산기 모음 홈</a></nav>
+<!-- /tool-nav -->
+<footer>
+  이 계산기는 참고용이며 의학적 진단이나 피임 수단이 아닙니다. 임신 여부와 주수는 병원에서 확인하세요.
+</footer>
+</main>
+<img src="https://hits.sh/kyoobaeklee.github.io/ovulation-calc.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+<script src="preg.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+var t = new Date(); $('ref').value = iso(t);
+t.setDate(t.getDate() - 17); $('lmp').value = iso(t); // 기본값: 17일 전 시작(배란 무렵 예시)
+function md(s) { var p = s.split('-'); return (+p[1]) + '월 ' + (+p[2]) + '일'; }
+function kd(s) { return s.split('-')[0] + '년 ' + md(s); }
+function render() {
+  var l = $('lmp').value, r = $('ref').value, n = Number($('len').value);
+  var c = l ? cycles(l, n, 3) : null;
+  if (!c) { $('cyc').innerHTML = '<tr><td>시작일과 21~45일 사이 주기를 넣어 주세요</td><td></td></tr>'; $('out').innerHTML = ''; return; }
+  $('cyc').innerHTML = '<thead><tr><th>주기</th><th>가임기 / 배란일</th></tr></thead><tbody>' + c.map(function (x, i) {
+    var now = r >= x.fertileFrom && r <= x.fertileTo ? ' <b style="color:var(--warn)">(지금 가임기)</b>' : '';
+    return '<tr><td>' + (i + 1) + '주기 (' + md(x.start) + ' 시작)</td><td>' + md(x.fertileFrom) + ' ~ ' + md(x.fertileTo) + now + '<br>배란 ' + md(x.ovulation) + '</td></tr>';
+  }).join('') + '</tbody>';
+  var p = r ? pregnancy(l, r, n) : null;
+  if (!p) { $('out').innerHTML = '<tr><td>기준일이 마지막 생리 시작일보다 빠릅니다</td><td></td></tr>'; return; }
+  var rows = [
+    ['임신 주수', p.week + '주 ' + p.day + '일 (' + p.trimester + ')', 1],
+    ['출산예정일', kd(p.edd) + (p.dday > 0 ? ' (D-' + p.dday + ')' : p.dday === 0 ? ' (오늘)' : ' (' + (-p.dday) + '일 지남)')],
+    ['추정 수정(배란)일', kd(p.conception)], ['만삭 시작(37주)', kd(p.term)], ['42주(과숙 기준)', kd(p.post)]
+  ];
+  if (p.edd !== p.eddNaegele) rows.push(['28일 주기 기준 예정일', kd(p.eddNaegele)]);
+  $('out').innerHTML = rows.map(function (q) { return '<tr' + (q[2] ? ' class="big"' : '') + '><td>' + q[0] + '</td><td>' + q[1] + '</td></tr>'; }).join('');
+}
+['lmp', 'len', 'ref'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+render();
+</script>
+<p style="text-align:center;font-size:.85rem;color:#666;margin:32px 0 16px"><a href="/about.html">사이트 소개·문의</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+</body>
+</html>
